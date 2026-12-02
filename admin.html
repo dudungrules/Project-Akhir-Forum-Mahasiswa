@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — forthreads</title>
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <!-- Stylesheet Kustom -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+  <div class="admin-wrapper">
+    <!-- Sidebar Gelap Kiri -->
+    <aside class="admin-sidebar" aria-label="Menu Navigasi Admin">
+      <div class="admin-brand">
+        <a href="admin.html" class="admin-brand-name">
+          for<span class="brand-accent-yellow">threads</span>
+        </a>
+        <span class="admin-badge-label">admin</span>
+      </div>
+
+      <nav class="nav flex-column admin-nav" id="admin-sidebar-nav">
+        <button type="button" class="nav-link text-start active" data-admin-view="dashboard">
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="threads">
+          <span>Thread</span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="comments">
+          <span>Komentar</span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="categories">
+          <span>Kategori</span>
+        </button>
+        <button type="button" class="nav-link text-start" data-admin-view="reports">
+          <span>Laporan</span>
+          <span class="badge bg-danger rounded-pill" id="sidebar-report-badge">1</span>
+        </button>
+      </nav>
+
+      <hr class="admin-divider">
+
+      <nav class="nav flex-column admin-nav mt-auto">
+        <a href="index.html" class="nav-link">
+          <span>Lihat Forum</span>
+        </a>
+        <a href="index.html" class="nav-link text-danger" id="admin-logout-link">
+          <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Konten Utama Admin -->
+    <main class="admin-main">
+      <!-- Notifikasi Aksi Admin -->
+      <div id="admin-alert-container"></div>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="admin-view-section">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+          <h1 class="h3 mb-0">Dashboard</h1>
+          <span class="text-muted small">Ringkasan aktivitas forum mahasiswa</span>
+        </div>
+
+        <!-- 4 Kartu Statistik -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Thread</div>
+              <div class="stat-value" id="stat-total-threads">0</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Komentar</div>
+              <div class="stat-value" id="stat-total-comments">0</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Pengguna</div>
+              <div class="stat-value" id="stat-total-users">18</div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Laporan Baru</div>
+              <div class="stat-value text-danger" id="stat-total-reports">1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Manajemen Thread (Ringkasan Dashboard) -->
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Manajemen Thread</h2>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-view-all-threads">
+              Lihat semua
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Judul Thread</th>
+                  <th>Kategori</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-thread-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KELOLA THREAD -->
+      <section id="view-threads" class="admin-view-section d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+          <h1 class="h3 mb-0">Kelola Thread</h1>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-reset-demo">
+            Reset Data Demo
+          </button>
+        </div>
+
+        <div class="admin-table-card p-3 p-md-4 mb-3">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Judul Thread</th>
+                  <th>Kategori</th>
+                  <th>Penulis</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="manage-thread-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Catatan Aturan Status -->
+        <div class="status-note-box">
+          <strong>Catatan:</strong> Status thread hanya satu: aktif, pin, atau dikunci. Mem-pin thread yang dikunci mengganti statusnya menjadi pin.
+        </div>
+      </section>
+
+      <!-- VIEW 3: KOMENTAR -->
+      <section id="view-comments" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Kelola Komentar</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Penulis</th>
+                  <th>Isi Komentar</th>
+                  <th>Thread</th>
+                  <th>Waktu</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-comments-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: KATEGORI -->
+      <section id="view-categories" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Daftar Kategori</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Nama Kategori</th>
+                  <th>Jumlah Thread</th>
+                </tr>
+              </thead>
+              <tbody id="admin-categories-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LAPORAN -->
+      <section id="view-reports" class="admin-view-section d-none">
+        <h1 class="h3 mb-4">Laporan Pengguna</h1>
+        <div class="admin-table-card p-3 p-md-4">
+          <div class="table-responsive">
+            <table class="table table-hover admin-table mb-0">
+              <thead>
+                <tr>
+                  <th>Pelapor</th>
+                  <th>Alasan / Target</th>
+                  <th>Status</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reports-tbody">
+                <!-- Diisi oleh js/script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Edit Thread dari Halaman Admin -->
+  <div class="modal fade" id="adminEditThreadModal" tabindex="-1" aria-labelledby="adminEditThreadModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="admin-edit-thread-form" novalidate>
+          <input type="hidden" id="admin-edit-thread-id">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 font-serif" id="adminEditThreadModalLabel">Edit Thread</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="admin-edit-title" class="form-label fw-semibold">Judul</label>
+              <input type="text" class="form-control" id="admin-edit-title" required minlength="5" maxlength="120">
+              <div class="invalid-feedback">Judul wajib diisi minimal 5 karakter.</div>
+            </div>
+            <div class="mb-3">
+              <label for="admin-edit-category" class="form-label fw-semibold">Kategori</label>
+              <select class="form-select" id="admin-edit-category" required>
+                <option value="Akademik">Akademik</option>
+                <option value="Karier">Karier</option>
+                <option value="Organisasi">Organisasi</option>
+                <option value="Teknologi">Teknologi</option>
+                <option value="Umum">Umum</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label for="admin-edit-content" class="form-label fw-semibold">Konten</label>
+              <textarea class="form-control" id="admin-edit-content" rows="4" required minlength="10"></textarea>
+              <div class="invalid-feedback">Konten wajib diisi minimal 10 karakter.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-forest">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Script Aplikasi -->
+  <script src="js/script.js"></script>
+</body>
+</html>

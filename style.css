@@ -1,0 +1,476 @@
+/* ==========================================================================
+   forthreads - Stylesheet Utama (Web Statis Forum Diskusi Online Mahasiswa)
+   Menggunakan CSS murni + dukungan utilitas & komponen Bootstrap 5
+   ========================================================================== */
+
+:root {
+  --bg-cream: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-pin: #fef9e7;
+  --border-subtle: #e5dfd3;
+  --border-pin: #f0d478;
+  --text-main: #212529;
+  --text-muted: #6c6960;
+
+  --forest-green: #1f513f;
+  --forest-green-hover: #173d2f;
+  --golden-yellow: #f5b731;
+  --golden-yellow-hover: #e2a51e;
+  --coral-red: #dc3545;
+  --coral-red-hover: #bb2d3b;
+  --locked-taupe: #5e5a52;
+  --admin-dark: #181a1c;
+  --admin-dark-hover: #25292d;
+}
+
+/* Dasar & Tipografi */
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar Atas */
+.navbar-forthreads {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-logo {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.brand-logo:hover {
+  color: var(--text-main);
+}
+
+.brand-accent-green {
+  color: var(--forest-green);
+}
+
+.brand-accent-yellow {
+  color: var(--golden-yellow);
+}
+
+.search-input-group .form-control {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.search-input-group .form-control:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--forest-green);
+  box-shadow: 0 0 0 0.2rem rgba(31, 81, 63, 0.15);
+}
+
+/* Tombol Kustom Sesuai Palet */
+.btn-forest {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-forest:hover,
+.btn-forest:focus {
+  background-color: var(--forest-green-hover);
+  border-color: var(--forest-green-hover);
+  color: #ffffff;
+}
+
+.btn-golden {
+  background-color: var(--golden-yellow);
+  border-color: var(--golden-yellow);
+  color: #1f2421;
+  font-weight: 600;
+}
+
+.btn-golden:hover,
+.btn-golden:focus {
+  background-color: var(--golden-yellow-hover);
+  border-color: var(--golden-yellow-hover);
+  color: #1f2421;
+}
+
+.btn-coral {
+  background-color: var(--coral-red);
+  border-color: var(--coral-red);
+  color: #ffffff;
+}
+
+.btn-coral:hover,
+.btn-coral:focus {
+  background-color: var(--coral-red-hover);
+  border-color: var(--coral-red-hover);
+  color: #ffffff;
+}
+
+/* Sidebar Kategori (Beranda) */
+.category-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.category-list .list-group-item {
+  background-color: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-list .list-group-item:hover {
+  background-color: #ece6da;
+}
+
+.category-list .list-group-item.active {
+  background-color: #1f2421;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Judul Bagian dengan Garis Putus-putus */
+.section-heading-dashed {
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px dashed #c7bfa9;
+  margin-bottom: 0;
+}
+
+/* Card Thread di Beranda */
+.thread-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thread-card:hover {
+  border-color: #cfc6b4;
+  box-shadow: 0 3px 10px rgba(33, 37, 41, 0.05);
+}
+
+.thread-card.thread-pinned {
+  background-color: var(--bg-pin);
+  border-color: var(--border-pin);
+}
+
+.thread-card-title {
+  color: var(--text-main);
+  text-decoration: none;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.thread-card-title:hover {
+  color: var(--forest-green);
+  text-decoration: underline;
+}
+
+.thread-excerpt {
+  color: #4a4842;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.thread-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Badge Status & Kategori */
+.badge-category {
+  background-color: var(--forest-green);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.78rem;
+  padding: 0.35em 0.65em;
+}
+
+.badge-pin {
+  background-color: var(--golden-yellow);
+  color: #1f2421;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.35em 0.6em;
+}
+
+.badge-locked {
+  background-color: var(--locked-taupe);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.35em 0.6em;
+}
+
+.badge-active-status {
+  background-color: #e6f2ec;
+  color: var(--forest-green);
+  border: 1px solid #b8d8c8;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.35em 0.6em;
+}
+
+/* Halaman Detail & Komentar */
+.detail-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--forest-green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.avatar-circle-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 0.88rem;
+  background-color: #3a403d;
+}
+
+.comment-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
+.comment-replies {
+  margin-left: 2.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-subtle);
+}
+
+@media (max-width: 576px) {
+  .comment-replies {
+    margin-left: 1rem;
+    padding-left: 0.75rem;
+  }
+}
+
+.comment-action-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.comment-action-btn:hover {
+  color: var(--forest-green);
+  text-decoration: underline;
+}
+
+.comment-action-btn.report-btn:hover {
+  color: var(--coral-red);
+}
+
+/* Footer */
+.footer-forthreads {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Halaman Admin (Sidebar Gelap + Dashboard + Kelola Thread)
+   ========================================================================== */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background-color: var(--admin-dark);
+  color: #d1d5db;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid #2d3136;
+  margin-bottom: 1rem;
+}
+
+.admin-brand-name {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.admin-badge-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  border: 1px solid #3c4248;
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.admin-nav .nav-link {
+  color: #b8bec5;
+  border-radius: 0.375rem;
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav .nav-link:hover {
+  background-color: var(--admin-dark-hover);
+  color: #ffffff;
+}
+
+.admin-nav .nav-link.active {
+  background-color: #2f343a;
+  color: #ffffff;
+  font-weight: 600;
+  border-left: 3px solid var(--golden-yellow);
+}
+
+.admin-divider {
+  border-color: #2d3136;
+  margin: 1rem 0;
+}
+
+.admin-main {
+  flex: 1;
+  background-color: var(--bg-cream);
+  padding: 2rem;
+  overflow-x: auto;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.admin-table-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
+.admin-table th {
+  background-color: #f4efe6;
+  color: #3d3a34;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.admin-table td {
+  vertical-align: middle;
+  font-size: 0.93rem;
+  border-color: #ede7dc;
+}
+
+.admin-thread-link {
+  color: var(--text-main);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.admin-thread-link:hover {
+  color: var(--forest-green);
+}
+
+.status-note-box {
+  background-color: #f4efe6;
+  border-left: 3px solid var(--golden-yellow);
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: #4a4842;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+@media (max-width: 991.98px) {
+  .admin-wrapper {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 100%;
+    padding: 1rem;
+  }
+
+  .admin-main {
+    padding: 1.25rem;
+  }
+}
